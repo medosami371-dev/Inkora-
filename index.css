@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-arabic: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-latin: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink-950: #0a0a0c;
+  --color-ink-900: #0f0f13;
+  --color-ink-850: #141419;
+  --color-ink-800: #191920;
+  --color-ink-700: #24242d;
+
+  --color-paper: #f4f3ef;
+  --color-paper-muted: #a1a0ac;
+  --color-paper-subtle: #787784;
+
+  --color-hanko: #e03e52;
+  --color-hanko-hover: #eb5265;
+}
+
+@layer base {
+  html {
+    background-color: #0a0a0c;
+    color: #f4f3ef;
+    font-family: var(--font-arabic);
+    color-scheme: dark;
+  }
+
+  html[dir="ltr"] {
+    font-family: var(--font-latin);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #0a0a0c;
+    color: #f4f3ef;
+    overflow-x: hidden;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #e03e52;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle dark studio scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
