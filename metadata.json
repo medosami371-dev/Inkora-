@@ -1,0 +1,6 @@
+{
+  "name": "INKORA",
+  "description": "Create Beyond Imagination. A comprehensive AI-powered creative studio designed for manga artists, comic creators, illustrators, and visual storytellers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
